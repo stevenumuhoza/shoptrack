@@ -93,7 +93,7 @@ function countdownStock(n) {
 
   console.log("Sold out!");
 }
-//Function that ask a noumber till you give i=out a valid nbr
+//Function that ask a number till you give it out a valid nbr
 
 function askUntilValid() {
   let number;
