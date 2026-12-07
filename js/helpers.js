@@ -1,3 +1,4 @@
+
 //Function that returns the discount rate we offer
 function getDiscountRate(tier) {
   switch (tier) {
@@ -47,14 +48,13 @@ function findFirstOutOfStock(list) {
 }
 //Function to Print names of product except the one of argument given
 function printNamesExcept(list, category) {
-    for (var i = 0; i < list.length; i++) {
-
-        if (list[i].category===category) {
-            continue;
-        }
-
-        console.log(list[i].name);
+  for (var i = 0; i < list.length; i++) {
+    if (list[i].category === category) {
+      continue;
     }
+
+    console.log(list[i].name);
+  }
 }
 //Function to return total of order's quantity
 
@@ -107,7 +107,7 @@ function askUntilValid() {
 //Function to display multiplicationTable(n)
 
 function multiplicationTable(n) {
-  for (var i = 1; i <= n; i++) {
+  for (var i = 1; i <= 10; i++) {
     let row = "";
 
     for (var j = 1; j <= n; j++) {
