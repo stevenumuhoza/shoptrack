@@ -1,3 +1,5 @@
+// Part 2::  conditionals & Loops
+
 // Task 1
 
 function getDiscountRate(tier) {
@@ -150,3 +152,211 @@ function multiplicationTable(n) {
   }
 }
 multiplicationTable(5);
+
+// Part 3: Functions & Scope
+
+// Task 1
+function formatPrice(amount) {
+  let amountString = String(amount);
+  let formatedPrice = "";
+  let count = 0;
+
+  for (let i = amountString.length - 1; i >= 0; i--) {
+    formatedPrice += amountString[i];
+    count++;
+
+    if (count % 3 === 0 && i > 0) {
+      formatedPrice += ",";
+    }
+  }
+
+  let reverseFormatedString = "";
+  for (let i = formatedPrice.length - 1; i >= 0; i--) {
+    reverseFormatedString += formatedPrice[i];
+  }
+
+  return `RWF ${reverseFormatedString}`;
+}
+console.log(formatPrice(15000));
+console.log(formatPrice(65000));
+console.log(formatPrice(280000));
+console.log(formatPrice(1000000));
+
+// Task 2
+function formatDate(dateString) {
+  let dateArray = dateString.split("-");
+  let year = dateArray[0];
+  let month = dateArray[1];
+  let day = dateArray[2];
+
+  let monthsArray = [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+  ];
+  for (let i = 0; i < monthsArray.length; i++) {
+    if (i + 1 === toNumber(dateArray[1])) {
+      month = monthsArray[i];
+    }
+  }
+  return `${day} ${month} ${year}`;
+}
+console.log(formatDate("2026-11-02"));
+console.log(formatDate("2026-01-15"));
+console.log(formatDate("2026-06-25"));
+
+// Task 3
+function slugify(text) {
+  //   let lowercasedText = text.toLowerCase().trim();
+  //   let textArray = lowercasedText.split(" ");
+  //   let resultText = textArray.join("-");
+  //   return resultText;
+
+  return text.trim().toLowerCase().split(" ").join("-");
+}
+console.log(slugify("27 inch Monitor"));
+console.log(slugify("Wireless Mouse"));
+console.log(slugify("  Mechanical Keyboard  "));
+console.log(slugify("Laptop Stand"));
+
+// Task 4
+
+// We need to calculate the sum of all passed arguments, but we don't know exactly how many there will be.
+// Instead of using rest parameters, we use the arguments object, a special object available inside regular functions.
+// It contains all the values passed to the function, allowing us to access and loop through them using arguments.length and arguments[i].
+
+function sumAll() {
+  let total = 0;
+  for (let i = 0; i < arguments.length; i++) {
+    total += arguments[i];
+  }
+  return total;
+}
+console.log(sumAll(1, 2, 3));
+console.log(sumAll(10, 20, 30, 40));
+console.log(sumAll(5, 15));
+
+// Task 5: Higher-Order Functions and Callbacks
+
+function repeat(fn, times) {
+  for (let i = 0; i < times; i++) {
+    fn(i);
+  }
+}
+repeat(function (i) {
+  console.log(i);
+}, 3);
+
+// Task 6: creating our own map()
+function applyToEach(list, fn) {
+  let resultArr = [];
+  for (let i = 0; i < list.length; i++) {
+    resultArr.push(fn(list[i]));
+  }
+  return resultArr;
+}
+
+let doubled = applyToEach([1, 2, 3], function (i) {
+  return i * 2;
+});
+console.log(doubled);
+
+let productNames = applyToEach(products, function (product) {
+  return product.name;
+});
+console.log(productNames);
+
+// Task 7;
+function createIdGenerator(prefix) {}
+
+// Task 8: creating counter using closures
+
+function makeCounter() {
+  let count = 0;
+
+  return {
+    increment: function () {
+      count++;
+      return count;
+    },
+
+    decrement: function () {
+      count--;
+      return count;
+    },
+
+    getValue: function () {
+      return count;
+    },
+  };
+}
+let counter = makeCounter();
+console.log(counter.getValue());
+console.log(counter.increment());
+console.log(counter.increment());
+console.log(counter.decrement());
+console.log(counter.getValue());
+
+// Task 9: creating function that runs only once
+
+function once(fn) {
+  let hasRun = false;
+  let result;
+
+  return function () {
+    if (hasRun === false) {
+      result = fn();
+      hasRun = true;
+    }
+
+    return result;
+  };
+}
+function greet() {
+  console.log("Hello!");
+  return "Greeting completed";
+}
+
+let greetOnce = once(greet);
+console.log(greetOnce());
+console.log(greetOnce());
+console.log(greetOnce());
+
+// Task 10: Understanding Global and Local Scope
+
+// Global variable: declared outside the function.
+var message = "I am a global variable";
+
+function scopeDemo() {
+  // Local variable: declared inside the function with the same name.
+  var message = "I am a local variable";
+
+  // Prints the local variable.
+  console.log(message);
+
+  // Creating a variable without declaring it.
+  accidentalVariable = "I was created without declaration";
+
+  console.log(accidentalVariable);
+}
+
+// Accessing the global variable.
+console.log(message);
+
+// Calling the function.
+scopeDemo();
+
+// The global variable is not changed by the local variable.
+console.log(message);
+
+// Accessing the variable created without declaration.
+console.log(accidentalVariable);
